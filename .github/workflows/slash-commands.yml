@@ -16,7 +16,7 @@ jobs:
     steps:
       - name: Authorize slash command
         id: authorize
-        uses: github/command@3442f3fa1efe01bdb024b157083c337902d17372 # v2.0.3
+        uses: github/command@v2.0.3
         with:
           command: "/" # Check authorization if slash command (starts with "/")
           allowed_contexts: issue,pull_request
@@ -52,7 +52,7 @@ jobs:
       - name: Slash Command Dispatch (Workflow)
         if: steps.authorize.outputs.continue == 'true'
         id: scd
-        uses: peter-evans/slash-command-dispatch@f996d7b7aae9059759ac55e978cff76d91853301 # v3.0.2
+        uses: peter-evans/slash-command-dispatch@v3.0.2
         with:
           token: ${{ github.token }}
           permission: none # NOTE: Permissions are checked above in the `github/command` step.
@@ -100,7 +100,7 @@ jobs:
 
       - name: Edit comment with error message
         if: steps.scd.outputs.error-message
-        uses: peter-evans/create-or-update-comment@a35cf36e5301d70b76f316e867e7788a55a31dae # v1.4.5
+        uses: peter-evans/create-or-update-comment@v1.4.5
         with:
           comment-id: ${{ github.event.comment.id }}
           body: |

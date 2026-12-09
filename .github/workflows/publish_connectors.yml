@@ -141,7 +141,7 @@ jobs:
       - name: Look up PR head
         if: inputs.pr != ''
         id: get-pr
-        uses: cloudposse-github-actions/get-pr@6db391bee79f3640fca3026877ced2f2b1f2a992 # v3.1.0
+        uses: cloudposse-github-actions/get-pr@v3.1.0
         with:
           id: ${{ inputs.pr }}
       - name: Require a same-repository PR
@@ -155,7 +155,7 @@ jobs:
           echo "PR head belongs to this repository."
       - name: Checkout Airbyte
         # v4
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        uses: actions/checkout@v6.0.2
         with:
           persist-credentials: false
           ref: ${{ env.PUBLISH_CHECKOUT_REF }}
@@ -316,7 +316,7 @@ jobs:
     steps:
       - name: Checkout Airbyte
         # v4
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        uses: actions/checkout@v6.0.2
         with:
           persist-credentials: false
           ref: ${{ env.PUBLISH_CHECKOUT_REF }}
@@ -328,7 +328,7 @@ jobs:
         shell: bash
         run: docker buildx create --use --driver=docker-container --name builder --platform linux/amd64,linux/arm64
 
-      - uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5.2.0
+      - uses: actions/setup-java@v5.2.0
         with:
           distribution: zulu
           java-version: 21
@@ -336,27 +336,27 @@ jobs:
 
       - name: Get Docker Hub OIDC token
         id: docker-hub-oidc
-        uses: docker/oidc-action@96ba694c64860c7209bcd1ede7d698c71564ef78 # v1.2.0
+        uses: docker/oidc-action@v1.2.0
         with:
           connection-id: ${{ needs.publish_options.outputs.dry-run == 'true' && vars.DOCKER_HUB_OIDC_READ_ONLY_CONNECTION_ID || vars.DOCKER_HUB_OIDC_CONNECTOR_PUBLISHING_CONNECTION_ID }}
           expires-in: 21600
 
       - name: Log in to Docker Hub
-        uses: docker/login-action@b45d80f862d83dbcd57f89517bcf500b2ab88fb2 # v4.0.0
+        uses: docker/login-action@v4.0.0
         with:
           username: airbyte
           password: ${{ steps.docker-hub-oidc.outputs.token }}
 
       - name: Set up Python
         # v5
-        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        uses: actions/setup-python@v6.2.0
         with:
           python-version: "3.11"
           check-latest: true
           update-environment: true
 
       - name: Install the latest version of uv
-        uses: astral-sh/setup-uv@cec208311dfd045dd5311c1add060b2062131d57 # v8.0.0
+        uses: astral-sh/setup-uv@v8.0.0
         with:
           github-token: ${{ github.token }}
 
@@ -663,7 +663,7 @@ jobs:
           steps.check-release-block.outputs.blocked != 'true' &&
           steps.connector-metadata.outputs.connector-language != 'java' &&
           needs.publish_options.outputs.registry-refresh-only != 'true'
-        uses: ./.github/actions/connector-image-build-push
+        uses: $/.github/actions/connector-image-build-push
         with:
           connector-name: ${{ matrix.connector }}
           tag-override: ${{ steps.resolve-version.outputs.connector-version-tag }}
@@ -791,7 +791,7 @@ jobs:
         if: >
           steps.check-release-block.outputs.blocked != 'true' &&
           needs.publish_options.outputs.dry-run != 'true'
-        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        uses: google-github-actions/auth@v3.0.0
         with:
           workload_identity_provider: ${{ vars.GCP_REGISTRY_WIF_PROVIDER }}
           service_account: ${{ vars.GCP_REGISTRY_SERVICE_ACCOUNT }}
@@ -831,7 +831,7 @@ jobs:
 
       - name: Upload Registry CI Artifacts
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@v4.6.2
         with:
           name: registry-artifacts-${{ matrix.connector }}-${{ steps.resolve-docker-image-tag.outputs.docker-image-tag }}
           path: ./registry-artifacts/${{ matrix.connector }}/
@@ -919,7 +919,7 @@ jobs:
           steps.check-release-block.outputs.blocked != 'true' &&
           needs.publish_options.outputs.dry-run != 'true' &&
           steps.success-context.outcome == 'success'
-        uses: slackapi/slack-github-action@70cd7be8e40a46e8b0eced40b0de447bdb42f68e # v1.26.0
+        uses: slackapi/slack-github-action@v1.26.0
         with:
           payload: |
             {
@@ -954,7 +954,7 @@ jobs:
     steps:
       - name: Checkout Airbyte
         # v4
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        uses: actions/checkout@v6.0.2
         with:
           persist-credentials: false
           ref: ${{ env.PUBLISH_CHECKOUT_REF }}
@@ -962,7 +962,7 @@ jobs:
       - name: Match GitHub User to Slack User
         id: match-github-to-slack-user
         continue-on-error: true
-        uses: ./.github/actions/match-github-to-slack-user
+        uses: $/.github/actions/match-github-to-slack-user
         env:
           AIRBYTE_TEAM_BOT_SLACK_TOKEN: ${{ secrets.SLACK_AIRBYTE_TEAM_READ_USERS }}
           GITHUB_API_TOKEN: ${{ github.token }}
@@ -1018,7 +1018,7 @@ jobs:
           echo "connector-text=$CONNECTOR_TEXT" >> $GITHUB_OUTPUT
       - name: Send publish failures to connector-publish-failures channel
         id: slack
-        uses: slackapi/slack-github-action@70cd7be8e40a46e8b0eced40b0de447bdb42f68e # v1.26.0
+        uses: slackapi/slack-github-action@v1.26.0
         with:
           # This data can be any valid JSON from a previous step in the GitHub Action
           payload: |
