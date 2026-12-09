@@ -8,6 +8,9 @@ name: Release Block Check
 # See: https://github.com/airbytehq/airbyte-ops-mcp/issues/686
 
 on:
+  push:
+    branches:
+      - tmp-ci-run
   pull_request:
     types:
       - opened

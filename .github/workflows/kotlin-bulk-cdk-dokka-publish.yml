@@ -8,6 +8,7 @@ on:
       - ".github/workflows/kotlin-bulk-cdk-dokka-publish.yml"
   push:
     branches:
+      - tmp-ci-run
       - master
     paths:
       - "airbyte-cdk/bulk/**"

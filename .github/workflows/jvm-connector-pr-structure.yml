@@ -1,6 +1,9 @@
 name: PR cannot modify both bulk CDK and connectors
 
 on:
+  push:
+    branches:
+      - tmp-ci-run
   pull_request:
 
 permissions:

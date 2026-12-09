@@ -3,6 +3,9 @@
 # can be used on forks to verify the documentation build without deploying it.
 name: Docs
 on:
+  push:
+    branches:
+      - tmp-ci-run
   pull_request:
     types: [opened, synchronize, reopened]
 

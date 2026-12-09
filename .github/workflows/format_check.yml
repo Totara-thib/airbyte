@@ -6,6 +6,7 @@ on:
 
   push:
     branches:
+      - tmp-ci-run
       - master
   pull_request:
 

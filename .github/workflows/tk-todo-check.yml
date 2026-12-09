@@ -3,6 +3,7 @@ name: TK-TODO Check # IGNORE:TK
 on:
   push:
     branches:
+      - tmp-ci-run
       - master
   pull_request: {}
 

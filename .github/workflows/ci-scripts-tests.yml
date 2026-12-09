@@ -5,6 +5,9 @@ name: CI Scripts Tests
 # 'Test CI Helper Scripts' reports 'skipped' (which passes a required check) when
 # nothing it tests has changed.
 on:
+  push:
+    branches:
+      - tmp-ci-run
   pull_request:
 
 permissions:

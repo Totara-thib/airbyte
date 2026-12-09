@@ -6,6 +6,9 @@ name: Reviewdog
 
 # Since we're currently only running MarkDownLint, scope this workflow to docs changes only.
 on:
+  push:
+    branches:
+      - tmp-ci-run
   pull_request:
     paths:
       - "docs/**/*.md"
